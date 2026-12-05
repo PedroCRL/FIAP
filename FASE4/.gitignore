@@ -1,0 +1,9 @@
+# dataset (pesado, ~200 MB) — baixar do Kaggle / Google Drive
+ecg_img/
+ecg_img.zip
+
+# ambiente virtual e caches do Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

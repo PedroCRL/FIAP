@@ -1,0 +1,187 @@
+/* CardioIA — Fase 4 | identidade visual: vermelho cardíaco sobre fundo claro */
+:root {
+  --vermelho: #c62828;
+  --vermelho-escuro: #8e1b1b;
+  --vermelho-claro: #fdecec;
+  --barra: #e57373;
+  --texto: #1f2933;
+  --texto-suave: #5f6b76;
+  --fundo: #f6f7f9;
+  --cartao: #ffffff;
+  --borda: #e3e6ea;
+  --raio: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.45;
+}
+
+.topo {
+  background: linear-gradient(120deg, var(--vermelho-escuro), var(--vermelho));
+  color: #fff;
+  padding: 22px clamp(16px, 4vw, 48px);
+}
+.marca { display: flex; align-items: center; gap: 16px; max-width: 1150px; margin: 0 auto; }
+.icone-coracao { width: 54px; height: 54px; color: #fff; flex-shrink: 0; }
+.icone-coracao path { fill: rgba(255, 255, 255, 0.22); }
+.topo h1 { margin: 0; font-size: 1.7rem; letter-spacing: 0.5px; }
+.topo p { margin: 2px 0 0; opacity: 0.9; font-size: 0.95rem; }
+
+.conteudo { max-width: 1150px; margin: 0 auto; padding: 0 16px; }
+
+.aviso {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--vermelho);
+  background: var(--vermelho-claro);
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.grade {
+  margin: 18px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 860px) { .grade { grid-template-columns: 1fr; } }
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px 22px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.cartao h2 { font-size: 1.05rem; margin: 0 0 12px; color: var(--vermelho-escuro); }
+.cartao h2:not(:first-child) { margin-top: 22px; }
+.cartao h3 { font-size: 0.95rem; margin: 20px 0 10px; }
+
+.area-upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  border: 2px dashed #d5a3a3;
+  border-radius: 12px;
+  background: #fffafa;
+  cursor: pointer;
+  text-align: center;
+  padding: 12px;
+  color: var(--texto-suave);
+  transition: border-color 0.2s, background 0.2s;
+}
+.area-upload:hover, .area-upload.arrastando { border-color: var(--vermelho); background: var(--vermelho-claro); }
+.area-upload img { max-width: 100%; max-height: 260px; image-rendering: auto; }
+.nome-arquivo { font-size: 0.85rem; color: var(--texto-suave); margin: 6px 0 0; min-height: 1.2em; }
+
+.rotulo { font-size: 0.8rem; color: var(--texto-suave); margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+.exemplos { margin-top: 14px; }
+.lista-exemplos { display: flex; flex-wrap: wrap; gap: 8px; }
+.exemplo {
+  border: 1px solid var(--borda);
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+.exemplo img { width: 58px; height: 58px; }
+.exemplo:hover, .exemplo:focus-visible { border-color: var(--vermelho); outline: none; }
+
+.modelos { display: grid; gap: 8px; }
+.opcao-modelo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: center;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.opcao-modelo:has(input:checked) { border-color: var(--vermelho); background: var(--vermelho-claro); }
+.opcao-modelo input { accent-color: var(--vermelho); }
+.nome-modelo { font-weight: 600; }
+.info-modelo { grid-column: 2; font-size: 0.8rem; color: var(--texto-suave); }
+.indisponivel { opacity: 0.6; cursor: not-allowed; }
+.erro-texto { color: var(--vermelho-escuro); }
+
+.botao {
+  margin-top: 18px;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: var(--vermelho);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.botao:hover:not(:disabled) { background: var(--vermelho-escuro); }
+.botao:disabled { background: #d9a5a5; cursor: not-allowed; }
+
+.estado-vazio { color: var(--texto-suave); padding: 40px 0; text-align: center; }
+.mensagem-erro {
+  background: #fff4f4;
+  border: 1px solid #f1b5b5;
+  color: var(--vermelho-escuro);
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+.destaque { display: flex; align-items: center; gap: 16px; }
+.sigla {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: var(--vermelho);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.nome-previsto { font-size: 1.15rem; font-weight: 600; margin: 0; }
+.confianca { margin: 2px 0 0; color: var(--texto-suave); }
+
+/* Gráfico de barras horizontais (CSS puro) */
+.grafico { display: grid; gap: 8px; }
+.linha-barra { display: grid; grid-template-columns: 26px 1fr 64px; align-items: center; gap: 10px; }
+.linha-barra .classe { font-weight: 700; }
+.trilho { background: #f1f2f4; border-radius: 4px; height: 22px; overflow: hidden; }
+.preenchimento {
+  height: 100%;
+  width: 0;
+  background: var(--barra);
+  border-radius: 0 4px 4px 0;
+  transition: width 0.6s ease;
+}
+.linha-barra.prevista .preenchimento { background: var(--vermelho); }
+.linha-barra .valor { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.linha-barra.prevista .valor { font-weight: 700; }
+
+.tabela { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 0.88rem; }
+.tabela th, .tabela td { padding: 7px 8px; border-bottom: 1px solid var(--borda); text-align: left; }
+.tabela th { color: var(--texto-suave); font-weight: 600; }
+.tabela .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabela tr.prevista td { font-weight: 700; }
+.nota { font-size: 0.8rem; color: var(--texto-suave); margin-top: 10px; }
+
+.legenda-classes { margin-bottom: 18px; }
+.legenda-classes ul { margin: 0; padding-left: 18px; columns: 2; font-size: 0.9rem; }
+@media (max-width: 700px) { .legenda-classes ul { columns: 1; } }
+
+.rodape { text-align: center; color: var(--texto-suave); font-size: 0.8rem; padding: 10px 0 26px; }

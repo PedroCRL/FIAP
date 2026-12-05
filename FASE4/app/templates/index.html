@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CardioIA — Assistente Cardiológico Virtual</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <svg class="icone-coracao" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 56S6 40 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 18-26 34-26 34z" fill="currentColor"/>
+        <polyline points="10,32 22,32 26,24 31,40 36,18 40,32 54,32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>CardioIA</h1>
+        <p>Assistente Cardiológico Virtual · Classificação de batimentos de ECG com CNN</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="conteudo">
+  <div class="aviso" role="note">
+    <strong>Protótipo acadêmico experimental (FIAP — Fase 4).</strong>
+    O resultado é gerado por um modelo de aprendizado de máquina e <strong>não representa diagnóstico médico</strong>.
+    Não utilize para decisões clínicas.
+  </div>
+
+  <main class="grade">
+    <!-- Coluna 1: envio da imagem -->
+    <section class="cartao">
+      <h2>1. Imagem do ECG</h2>
+
+      <label id="area-upload" class="area-upload" for="campo-arquivo">
+        <input id="campo-arquivo" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
+        <img id="previa" alt="Prévia da imagem enviada" hidden>
+        <span id="texto-upload">Clique ou arraste uma imagem de batimento (PNG ou JPG)</span>
+      </label>
+      <p id="nome-arquivo" class="nome-arquivo"></p>
+      <p class="nota">Prefira PNG, o formato do dataset: a compressão JPEG cria ruído em volta do traçado e pode mudar a classificação.</p>
+
+      {% if exemplos %}
+      <div class="exemplos">
+        <p class="rotulo">Ou use uma imagem de exemplo do conjunto de teste:</p>
+        <div class="lista-exemplos">
+          {% for exemplo in exemplos %}
+          <button type="button" class="exemplo" data-arquivo="{{ exemplo }}" title="{{ exemplo }}">
+            <img src="{{ url_for('static', filename='exemplos/' ~ exemplo) }}" alt="{{ exemplo }}">
+            <span>{{ exemplo.split('_')[1] }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <h2>2. Modelo</h2>
+      <div class="modelos">
+        {% for m in modelos %}
+        <label class="opcao-modelo {% if not m.disponivel %}indisponivel{% endif %}">
+          <input type="radio" name="modelo" value="{{ m.chave }}"
+                 {% if not m.disponivel %}disabled{% endif %}>
+          <span class="nome-modelo">{{ m.nome }}</span>
+          {% if m.disponivel and m.metricas %}
+          <span class="info-modelo">Teste: acurácia {{ '%.1f' % (m.metricas.acuracia * 100) }}% · F1 macro {{ '%.3f' % m.metricas.f1_macro }}</span>
+          {% elif not m.disponivel %}
+          <span class="info-modelo erro-texto">Indisponível — {{ m.erro }}</span>
+          {% endif %}
+        </label>
+        {% endfor %}
+      </div>
+
+      <button id="botao-classificar" class="botao" type="button" disabled>Classificar batimento</button>
+    </section>
+
+    <!-- Coluna 2: resultado -->
+    <section class="cartao" aria-live="polite">
+      <h2>3. Resultado</h2>
+      <div id="estado-vazio" class="estado-vazio">Envie uma imagem e clique em <em>Classificar</em>.</div>
+      <div id="mensagem-erro" class="mensagem-erro" hidden></div>
+
+      <div id="resultado" hidden>
+        <div class="destaque">
+          <span id="sigla-prevista" class="sigla"></span>
+          <div>
+            <p class="rotulo">Classe prevista</p>
+            <p id="nome-previsto" class="nome-previsto"></p>
+            <p id="confianca" class="confianca"></p>
+          </div>
+        </div>
+
+        <h3>Probabilidade de cada classe</h3>
+        <div id="grafico" class="grafico" role="img" aria-label="Gráfico de barras das probabilidades"></div>
+
+        <table class="tabela">
+          <thead><tr><th>Classe</th><th>Descrição</th><th class="num">Probabilidade</th></tr></thead>
+          <tbody id="tabela-corpo"></tbody>
+        </table>
+        <p id="modelo-usado" class="nota"></p>
+      </div>
+    </section>
+  </main>
+
+  <section class="cartao legenda-classes">
+    <h2>Classes (padrão AAMI)</h2>
+    <ul>
+      {% for c in classes %}<li><strong>{{ c.sigla }}</strong> — {{ c.nome }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  </div>
+
+  <footer class="rodape">CardioIA · FIAP · Fase 4 — protótipo acadêmico, sem finalidade clínica.</footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
