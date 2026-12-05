@@ -14,8 +14,6 @@
 
 Nesta fase do CardioIA a ideia foi usar **visão computacional** para classificar imagens de batimentos cardíacos de ECG em cinco classes (padrão AAMI), comparando uma **CNN feita do zero** com um modelo de **Transfer Learning (VGG16)**, e mostrar o resultado em uma aplicação web simples feita com **Flask**.
 
-> **Aviso:** protótipo acadêmico experimental. Não é um dispositivo médico, não realiza diagnóstico e não deve ser usado para decisões clínicas.
-
 ## O que o projeto faz
 
 1. **Pré-processamento:** analisa o dataset `ecg_img`, remove imagens inválidas, reconstrói o traçado de forma padronizada (128×128, preto e branco) e divide os dados em treino/validação/teste (70/15/15).
@@ -24,13 +22,13 @@ Nesta fase do CardioIA a ideia foi usar **visão computacional** para classifica
 4. **Comparação:** acurácia, precisão, recall, F1, matriz de confusão e tempo de treino, com as mesmas imagens de teste.
 5. **Assistente virtual (Flask):** upload de uma imagem de ECG, escolha do modelo e exibição da classe prevista com as probabilidades das 5 classes.
 
-| Classe | Descrição |
-|---|---|
-| N | Normal beat (batimento normal) |
-| S | Supraventricular ectopic beat |
-| V | Ventricular ectopic beat |
-| F | Fusion beat |
-| Q | Unknown beat (inclui batimentos de marca-passo) |
+| Classe | Descrição                                       |
+| ------ | ----------------------------------------------- |
+| N      | Normal beat (batimento normal)                  |
+| S      | Supraventricular ectopic beat                   |
+| V      | Ventricular ectopic beat                        |
+| F      | Fusion beat                                     |
+| Q      | Unknown beat (inclui batimentos de marca-passo) |
 
 ## 📁 Estrutura de pastas
 
@@ -93,7 +91,7 @@ Executar na ordem: `01` → `02` → `03` → `04`. O notebook 02 gera `data/div
 
 1. Compacte a pasta `ecg_img` como `ecg_img.zip`.
 2. Envie a pasta `FASE4` (sem `ecg_img`) e o `ecg_img.zip` para `Meu Drive/FASE4/`.
-3. Abra o notebook no Colab, selecione *Ambiente de execução → Alterar tipo → GPU* e execute.
+3. Abra o notebook no Colab, selecione _Ambiente de execução → Alterar tipo → GPU_ e execute.
    A primeira célula monta o Drive e extrai o zip para `/content` automaticamente.
    Se o projeto estiver em outra pasta do Drive, ajuste `PASTA_PROJETO` na primeira célula.
 
@@ -115,25 +113,26 @@ Os modelos são carregados de `models/` (o da VGG16 foi salvo novamente sem o es
 
 Avaliação no **mesmo conjunto de teste** (8.191 imagens, 15% do dataset), com treino em **CPU** (sem GPU):
 
-| Métrica | CNN do zero | Transfer Learning (VGG16) |
-|---|---:|---:|
-| Acurácia | **0,9862** | 0,9554 |
-| Acurácia balanceada | **0,9618** | 0,9459 |
-| Precisão macro | **0,9439** | 0,8369 |
-| Recall macro | **0,9618** | 0,9459 |
-| F1 macro | **0,9520** | 0,8798 |
-| Tempo de treinamento | **76,8 min** (18 épocas) | 222,3 min (4 + 3 épocas) |
+| Métrica              |              CNN do zero | Transfer Learning (VGG16) |
+| -------------------- | -----------------------: | ------------------------: |
+| Acurácia             |               **0,9862** |                    0,9554 |
+| Acurácia balanceada  |               **0,9618** |                    0,9459 |
+| Precisão macro       |               **0,9439** |                    0,8369 |
+| Recall macro         |               **0,9618** |                    0,9459 |
+| F1 macro             |               **0,9520** |                    0,8798 |
+| Tempo de treinamento | **76,8 min** (18 épocas) |  222,3 min (4 + 3 épocas) |
 
-| Classe | Recall CNN | Recall VGG16 | F1 CNN | F1 VGG16 |
-|---|---:|---:|---:|---:|
-| S | **0,974** | 0,926 | **0,983** | 0,825 |
-| V | **0,966** | 0,960 | **0,969** | 0,947 |
-| F | 0,883 | **0,900** | **0,822** | 0,669 |
+| Classe | Recall CNN | Recall VGG16 |    F1 CNN | F1 VGG16 |
+| ------ | ---------: | -----------: | --------: | -------: |
+| S      |  **0,974** |        0,926 | **0,983** |    0,825 |
+| V      |  **0,966** |        0,960 | **0,969** |    0,947 |
+| F      |      0,883 |    **0,900** | **0,822** |    0,669 |
 
 - A **CNN do zero** foi melhor e é o modelo padrão da aplicação. A classe **F (fusão)** é a mais difícil para os dois modelos.
 - A VGG16 treinou só 7 épocas por limitação de hardware (~30 min por época em CPU). Por isso, a comparação favorece a CNN.
 
 **Atenção aos números:**
+
 - A divisão foi feita por batimento, porque o dataset não identifica pacientes. Batimentos do mesmo paciente aparecem no treino e no teste, então as métricas são **otimistas**.
 - Na análise descobri que as imagens da classe S foram geradas de forma diferente das demais, e isso permitia "acertar" S só pelo estilo do desenho. O pré-processamento reconstrói o traçado para eliminar essa diferença.
 
